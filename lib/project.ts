@@ -26,6 +26,50 @@ export interface ProjectDetail {
 
 export const projects: ProjectDetail[] = [
   {
+    id: 13,
+    slug: "software-factory",
+    type: "PERSONAL PROJECT",
+    title: "Software Factory",
+    description: "AI Software Team Control Plane for Claude Code",
+    link: {
+      type: "Product",
+      url: "https://software-factory-pi-seven.vercel.app",
+    },
+    image: "/TuananhDo_Portfolio/images/Factory.png",
+    category: "Full-Stack Development & AI",
+    year: "Nov 2026 – Present",
+    client: "Personal Project",
+    role: "Full-Stack Developer",
+    challenge:
+      "Running multiple AI coding agents across a software project is often chaotic and opaque. Turning a plain product idea into well-scoped tickets, orchestrating parallel work without merge conflicts, enforcing test-first quality gates, and tracking real token usage and dollar costs across dozens of agent processes remain major bottlenecks in agentic software engineering.",
+    solution:
+      "Built Software Factory, a full-stack control plane and runner daemon (sf) for orchestrating an AI software team on Claude Code. Engineered the web application with Next.js 16 (App Router, React 19), TypeScript, Tailwind CSS v4, Prisma 7, and PostgreSQL, paired with two Claude Code skills: new-ba (which chats with users, generates clickable multi-viewport prototypes, and publishes GitHub epics with acceptance criteria, owned files, and dependency waves) and new-factory (a Node orchestrator that spawns isolated Git worktrees per ticket, writes failing tests before implementation, runs automated checks, reviews, and browser QC, and merges into staging). Real-time streaming captures tool calls, human-in-the-loop Inbox decisions, and Claude's native token and cost metrics.",
+    result:
+      "Delivered an end-to-end AI software factory deployed live at software-factory-pi-seven.vercel.app with live agent timeline monitoring, Kanban wave tracking, interactive BA prototype previews, and cross-project analytics. Validated on a real end-to-end epic (claude-todo), autonomously building and merging 11/11 tickets using 42 parallel agents (up to 4 concurrent) in 50 minutes for $20.01 total with exact usage accounting.",
+    images: [
+      "/TuananhDo_Portfolio/images/factory-epic-run.png",
+      "/TuananhDo_Portfolio/images/factory-project.png",
+      "/TuananhDo_Portfolio/images/factory-kanban.png",
+      "/TuananhDo_Portfolio/images/factory-ba-session.png",
+      "/TuananhDo_Portfolio/images/factory-prototypes.png",
+      "/TuananhDo_Portfolio/images/factory-analytics.png",
+    ],
+    tags: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Claude Code",
+      "AI Agents",
+      "Prisma 7",
+      "PostgreSQL",
+      "Tailwind CSS v4",
+      "Node.js",
+      "GitHub API",
+    ],
+    liveUrl: "https://software-factory-pi-seven.vercel.app",
+    githubUrl: "https://github.com/TuananhDo0308/factory",
+  },
+  {
     id: 12,
     slug: "scylla",
     type: "PRODUCTION",

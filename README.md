@@ -41,6 +41,7 @@ This repository houses the source code for the personal portfolio of **Anh Do Tr
 
 | Project | Description | Tech Stack | Links |
 | :--- | :--- | :--- | :--- |
+| **Software Factory** | AI software team control plane for Claude Code — turns chat requests into GitHub epics, clickable prototypes, and parallel test-first agent runs with live timeline, Kanban, and exact token/cost tracking. | Next.js 16, React 19, TypeScript, Claude Code, Prisma 7, PostgreSQL, Tailwind v4, Node.js | [Live Demo](https://software-factory-pi-seven.vercel.app) • [GitHub](https://github.com/TuananhDo0308/factory) |
 | **Scylla** | AI-powered multi-person team calendar, physical meeting room coordinator, and Kanban task tracking with built-in Model Context Protocol (MCP) server for AI coding agents. | Next.js 16, React 19, TypeScript, Tailwind v4, MCP, PostgreSQL, Drizzle, Bun | [Live Demo](https://scylla-nu.vercel.app/) • [GitHub](https://github.com/belastrittmatter/Scylla) |
 | **Event Management App [Bosch Global]** | Enterprise event management platform with CMS and AI chatbot integration developed at Bosch Global Software Vietnam. | React, Tailwind CSS, Azure SSO, Chatbot, Agile/Jira | [Case Study](/projects/event-management-app-bosch-global) |
 | **Viqium AI** | AI chatbot automation platform for e-commerce sellers featuring cross-channel customer inquiries, product recommendations, and custom embed scripts. | Next.js, TypeScript, Tailwind CSS, NextAuth, Redux Toolkit | [Live Site](https://viqiumproduction.vercel.app/) |
