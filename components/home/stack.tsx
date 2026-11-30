@@ -23,7 +23,7 @@ const stacks = [
 export default function Stack() {
   const { animateCursor } = useCursorContext();
   return (
-    <section className="relative bg-black text-white py-12 md:py-24">
+    <section id="stack" className="relative bg-black text-white py-12 md:py-24">
       <div className="mx-auto px-4 md:px-8">
         <motion.div
           initial={{ scaleX: 0 }}

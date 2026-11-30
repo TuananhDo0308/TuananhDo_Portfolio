@@ -1,9 +1,34 @@
 "use client";
 import { motion, useInView } from "framer-motion";
-import { Suspense, useState, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
-import { Environment, Center, ContactShadows } from "@react-three/drei";
+import { Environment, ContactShadows } from "@react-three/drei";
+import * as THREE from "three";
 import { AvatarModel } from "./avatar-viewer";
+
+// Soft pool of light on the floor under the character.
+function StageGlow() {
+  const texture = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const g = c.getContext("2d")!;
+    const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    grad.addColorStop(0, "rgba(255,244,230,0.22)");
+    grad.addColorStop(0.5, "rgba(255,240,225,0.07)");
+    grad.addColorStop(1, "rgba(255,240,225,0)");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 256, 256);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }, []);
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} renderOrder={-1}>
+      <circleGeometry args={[1.5, 48]} />
+      <meshBasicMaterial map={texture} transparent depthWrite={false} toneMapped={false} />
+    </mesh>
+  );
+}
 import { useCursorContext } from "@/components/CursorContext";
 import { useLenis } from "lenis/react";
 import { TypewriterEffect } from "../ui/typewriter-effect";
@@ -33,7 +58,7 @@ export default function HeroSection() {
         onMouseEnter={() => animateCursor("avatarHover", "POKE")}
         onMouseLeave={() => animateCursor("cursorEnter")}
       >
-        <div className="relative h-full w-full max-w-md overflow-hidden md:max-w-2xl">
+        <div className="relative h-full w-full overflow-hidden">
           <div className="absolute inset-0 z-10 overflow-hidden">
             {/* NAME TAG */}
             <motion.div
@@ -76,39 +101,45 @@ export default function HeroSection() {
                 frameloop={isInView ? "always" : "never"}
               >
                 <color attach="background" args={["#000000"]} />
-                <ambientLight intensity={0.7} />
-                <directionalLight position={[6, 8, 5]} intensity={1.4} />
-                <pointLight
-                  color={"#ffd1b3"}
-                  position={[-5, 4, 3]}
-                  intensity={0.5}
-                />
-                {/* Clean neutral rim lights for avatar edge separation */}
+                {/* Studio lighting: warm key, cool + warm rims, soft sky/ground fill */}
+                <hemisphereLight args={["#dfe8ff", "#1a1410", 0.55]} />
+                <ambientLight intensity={0.25} />
                 <directionalLight
-                  position={[-4, 5, -5]}
-                  intensity={1.2}
-                  color="#ffffff"
+                  position={[3, 5, 4]}
+                  intensity={2.1}
+                  color="#fff3e4"
+                />
+                <directionalLight
+                  position={[-4, 3, -3]}
+                  intensity={2.2}
+                  color="#9ec5ff"
+                />
+                <directionalLight
+                  position={[4, 2.5, -3.5]}
+                  intensity={1.3}
+                  color="#ffc49c"
                 />
                 <pointLight
-                  position={[4, 2, -4]}
-                  intensity={0.8}
+                  position={[0, 1.5, 3]}
+                  intensity={0.6}
+                  distance={8}
                   color="#ffffff"
                 />
+                <StageGlow />
 
-                <Center>
-                  <AvatarModel />
-                </Center>
+                <AvatarModel />
 
                 <ContactShadows
-                  position={[0, -0.95, 0]}
-                  opacity={0.55}
-                  scale={3.5}
-                  blur={2}
-                  far={2.5}
+                  position={[0, 0.002, 0]}
+                  opacity={0.7}
+                  scale={4}
+                  blur={2.4}
+                  far={2}
+                  resolution={512}
                   color="#000000"
                 />
 
-                <Environment preset="sunset" />
+                <Environment preset="city" environmentIntensity={0.4} />
               </Canvas>
             </Suspense>
           </div>
